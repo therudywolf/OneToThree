@@ -14,7 +14,7 @@ name: forestmessenger-mesh
 
 services:
   coturn-helper:
-    image: coturn/coturn:4.13.1
+    image: coturn/coturn:4.19.2-alpine
     restart: always
     network_mode: host
     user: root

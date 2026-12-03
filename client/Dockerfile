@@ -71,6 +71,9 @@ RUN npm run build
 
 # Standalone: `outputFileTracingRoot` is the client dir so `.next/standalone/server.js` lives here.
 FROM node:22-alpine AS runner
+# The runtime only ever runs `node server.js`. Drop npm/npx: the npm that ships in node:22 bundles cross-spawn 7.0.6
+# (CVE-2026-137199, Windows-only, flagged CRITICAL by trivy) and nothing here needs a package manager.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1

@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 therudywolf
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 //
 // Purge one temp-chat guest: the ephemeral users row AND their direct chat
 // (with every server-side ciphertext copy) go together — "временный" значит

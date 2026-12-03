@@ -1,6 +1,6 @@
 # Contributing to OneToThree
 
-Thank you for your interest in contributing! OneToThree is an AGPLv3-licensed self-hosted E2EE messenger. Contributions of all kinds are welcome — bug fixes, new features, documentation, translations, and security reports.
+Thank you for your interest in contributing! OneToThree is a self-hosted E2EE messenger under the PolyForm Noncommercial License 1.0.0 (source-available). Contributions of all kinds are welcome — bug fixes, new features, documentation, translations, and security reports.
 
 ---
 
@@ -283,4 +283,4 @@ Every UI change must work correctly in both shells:
 
 ## License
 
-By contributing to OneToThree, you agree that your contributions will be licensed under the [GNU Affero General Public License v3.0](./LICENSE).
+By contributing to OneToThree, you agree that your contributions will be licensed under the [PolyForm Noncommercial License 1.0.0](./LICENSE), and you give the maintainer a perpetual, worldwide, free and irrevocable right to use, change, sublicense and relicense them as part of this project, so that the terms can change again without asking every contributor. You confirm the work is yours or that you may share it. Copies of files of GPL- or AGPL-licensed projects are not accepted.

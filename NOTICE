@@ -1,0 +1,46 @@
+OneToThree
+Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
+https://github.com/therudywolf/OneToThree
+
+Self-hosted end-to-end encrypted messenger: web client, server, Android app, desktop shell.
+
+Licence
+  Everything in this repository that is not listed under "Not covered" below is under the
+  PolyForm Noncommercial License 1.0.0, see LICENSE: use, copy, change and share for noncommercial
+  purposes (personal use, hobby, study, research, charities, schools, public bodies); no commercial
+  use, which includes running it as a paid service or building it into a commercial product.
+  Whoever gets a copy of any part of it gets the licence text or its URL
+  (https://polyformproject.org/licenses/noncommercial/1.0.0)
+  and the line above that begins with "Required Notice:". Say what you changed.
+
+Earlier terms
+  Until 3 December 2026 the repository was distributed under the GNU Affero General Public License v3.0
+  (AGPL-3.0-only). Copies obtained before the change, the release v0.11.1 and its Android APK
+  included, stay under that licence. The last commit under it: 8e6731ad5f9833197f3160b59f67471a64235361
+
+Not covered by this licence (their own terms apply, or the origin is not documented)
+  - The OneToThree name, the wolf logo (client/public/wolf-logo.png) and the icons made from it
+    (client/public/icon-*.png, client/src/app/icon.png, desktop/tauri/src-tauri/icons/, the launcher
+    and splash images of the Android app): not licensed for reuse. A fork uses its own name and artwork.
+  - client/public/sounds/incoming.mp3, ring.mp3, notification.mp3: the origin of these three
+    recordings is not documented in the repository, so they are not covered until it is. The files in
+    the classic/, retro/ and soft/ folders are empty placeholders.
+  - client/public/models/selfie_segmenter_landscape.tflite: the MediaPipe selfie segmentation model
+    of Google; Google's terms for it apply (the MediaPipe project is under the Apache License 2.0).
+    The MediaPipe WebAssembly runtime that the build copies from the npm package
+    @mediapipe/tasks-vision is Apache-2.0.
+  - mobile/capacitor/android/gradlew, gradlew.bat and gradle/wrapper/gradle-wrapper.jar: the Gradle
+    wrapper by the Gradle authors, Apache License 2.0.
+
+Third-party software built or run with this repository, not part of it
+  - npm packages installed from the registry (package-lock.json), each under its own licence: mostly
+    MIT, Apache-2.0, ISC and BSD. Worth knowing: the prebuilt libvips of sharp (@img/sharp-libvips-*,
+    LGPL-3.0-or-later) is loaded as a separate shared library and can be replaced; web-push is
+    MPL-2.0; dompurify is MPL-2.0 or Apache-2.0 (used under Apache-2.0); caniuse-lite is CC BY 4.0
+    data used at build time.
+  - Rust crates of the desktop shell (desktop/tauri/src-tauri/Cargo.lock): MIT or Apache-2.0 for
+    nearly all of them; MPL-2.0 for cssparser, cssparser-macros, dtoa-short, option-ext and selectors.
+  - Services started from their own upstream images or sources, as separate programs under their own
+    licences: PostgreSQL, Redis, coturn, LiveKit, Caddy, MinIO. MinIO is AGPL-3.0:
+    docker/minio/Dockerfile builds it from the upstream source and ships its licences in /licenses.
+  Nothing in this file relicenses any of it.

@@ -27,6 +27,20 @@ meant to look different: every renamed utility compiles to the same colour
   channels as `r g b` so `/alpha` still works: a plain `var()` colour cannot take an
   opacity modifier in Tailwind 3 and the utility is not generated at all.
 
+---
+
+## [0.11.1] — 2026-12-03
+
+The first release since 0.11.0 (2026-09-07): dependency security fixes (Next.js,
+Fastify, Capacitor and the rest of both lockfiles), per-user TURN credentials,
+hardened containers, and the phone-navigation fixes that missed 0.11.0 — the
+chat list as the start screen and a three-tab bar.
+
+Android APK built by hand on the prod host with the same release key as 0.11.0,
+so it installs over 0.11.0 — nothing to uninstall. Desktop bundles need a machine
+of each OS, and a platform without one is simply not in the release; the release
+page lists the files that are. macOS: no machine to build on, so no dmg.
+
 ### 2026-12-03 — dependency security fixes
 
 `npm audit` on main reported 2 critical and 8 high advisories in the root lock,
@@ -198,7 +212,45 @@ coturn 4.13.1 with the new `scripts/turn-probe.mjs`, not read off the config.
   and loopback range, a *delivery* test (a datagram sent through the relay must
   not arrive at a listener on the host), relay ↔ relay.
 
----
+### 2026-11-18 → 2026-12-03 — container and image housekeeping
+
+These went into `main` without a changelog entry of their own.
+
+#### Security
+- **`docker-compose.prod.yml` hardens `api`, `web`, `redis`, `coturn`,
+  `db-migrate`, `livekit`, `minio` and `db`:** `no-new-privileges`, `cap_drop`,
+  `read_only`, pid / memory / CPU limits and explicit logging. A compose change
+  only: an existing install picks it up when its containers are recreated.
+- **coturn 4.19.2-alpine** (0 critical CVEs in Trivy), with an `nc` healthcheck
+  and a 256 MB memory limit; the mesh compose file moves with it.
+- **livekit-server v1.13.1 → v1.13.11.** Trivy flagged `pion/dtls` v3.1.2 in
+  v1.13.1 as CRITICAL (fixed in 3.1.13); v1.13.11 scans clean. Same minor line,
+  no config change.
+
+#### Fixed
+- **`scripts/sync-turn-certs.sh` read the certificate from "the first container
+  that mounts the Caddy data volume".** When another container without a shell
+  mounted the same volume and was the newest, `docker exec` failed with exit 127
+  and the job died without a message. It now filters by name too
+  (`CADDY_CONTAINER`, a substring, default `caddy`), and a failing `docker exec`
+  reaches the script's own "container lookup failed" message and exit 3.
+
+### 2026-09-08 — the phone's start screen and the tab bar
+
+#### Fixed
+- **The chat list is the phone's start screen.** It used to be a
+  viewport-sized drawer over an empty "pick a chat from the list on the left"
+  panel — on a screen with no left — and its ✕ was the only way out, straight
+  into that dead end. It now sits between the header and the tab bar and IS
+  the screen; the ✕ and the scrim appear only when there is a chat behind it.
+- **Three bottom tabs instead of four.** "Contacts" and "Calls" both opened
+  the direct-chats folder, so three of four tabs showed the same view. A real
+  calls tab needs a call-history surface that neither side has yet, so the
+  decoy is gone; a test now fails if two tabs ever resolve to the same action.
+- The backup nag is one line on a phone instead of three (it cost ~110px
+  above the messages on every launch); the full explanation stays on wider
+  screens. Dialog close buttons and the end-guest-chat control are 44px on
+  touch, and the first-run card gets phone padding.
 
 ## [0.11.0] — 2026-09-07
 
@@ -235,21 +287,6 @@ cause.
   password with no local key answered "Local data not found. Register on
   this device." It now explains that the account exists and names the four
   ways to bring the key here.
-
-#### Fixed (mobile navigation)
-- **The chat list is the phone's start screen.** It used to be a
-  viewport-sized drawer over an empty "pick a chat from the list on the left"
-  panel — on a screen with no left — and its ✕ was the only way out, straight
-  into that dead end. It now sits between the header and the tab bar and IS
-  the screen; the ✕ and the scrim appear only when there is a chat behind it.
-- **Three bottom tabs instead of four.** "Contacts" and "Calls" both opened
-  the direct-chats folder, so three of four tabs showed the same view. A real
-  calls tab needs a call-history surface that neither side has yet, so the
-  decoy is gone; a test now fails if two tabs ever resolve to the same action.
-- The backup nag is one line on a phone instead of three (it cost ~110px
-  above the messages on every launch); the full explanation stays on wider
-  screens. Dialog close buttons and the end-guest-chat control are 44px on
-  touch, and the first-run card gets phone padding.
 
 #### Added
 - **Key string** (`otk1.…`): the key file's payload as one line for a field

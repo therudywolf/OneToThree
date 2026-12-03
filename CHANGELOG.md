@@ -7,6 +7,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### 2026-12-03 — LiveKit: `LIVEKIT_EXCLUDE_INTERFACES`
+
+With host networking LiveKit binds its UDP media port (`rtc.udp_port`) on the address of
+every host interface. When two interfaces carry the same address (a pair of VPN tunnels
+numbered identically is enough), the second bind fails with `listen udp ADDR:50000: bind:
+address already in use` and the SFU never starts; a running container does not notice, so it
+shows up at the next recreate or reboot.
+
+#### Added
+- `LIVEKIT_EXCLUDE_INTERFACES` (`.env.prod`, comma-separated interface names, empty by
+  default = unchanged behaviour). `docker/livekit/entrypoint.sh` splices the names into a
+  copy of `livekit.yaml` as `rtc.interfaces.excludes` (the file is read literally, no
+  `${VAR}`), at the new `# LIVEKIT_EXCLUDE_INTERFACES` marker line under `rtc:`. Bad names, a
+  missing marker or no `--config` argument stop the container with a message instead of being
+  ignored. Documented in `config/env/.env.prod.example`.
+
 ### 2026-12-03 — design-token linter passes under STRICT=1
 
 `node scripts/audit-security-lint.mjs` with `STRICT=1` (the

@@ -26,8 +26,9 @@ Not covered by this licence (their own terms apply, or the origin is not documen
     recordings is not documented in the repository, so they are not covered until it is. The files in
     the classic/, retro/ and soft/ folders are empty placeholders.
   - client/public/models/selfie_segmenter_landscape.tflite: the MediaPipe selfie segmentation model
-    of Google, Apache License 2.0. The MediaPipe WebAssembly runtime that the build copies from the
-    npm package @mediapipe/tasks-vision is under the same licence.
+    of Google; Google's terms for it apply (the MediaPipe project is under the Apache License 2.0).
+    The MediaPipe WebAssembly runtime that the build copies from the npm package
+    @mediapipe/tasks-vision is Apache-2.0.
   - mobile/capacitor/android/gradlew, gradlew.bat and gradle/wrapper/gradle-wrapper.jar: the Gradle
     wrapper by the Gradle authors, Apache License 2.0.
 

@@ -35,6 +35,20 @@ const config: Config = {
         // Semantic overlays for hover/press states — tied to tokens, not palette.
         overlay: 'color-mix(in srgb, var(--on-surface) 6%, transparent)',
         'overlay-strong': 'color-mix(in srgb, var(--on-surface) 12%, transparent)',
+        // Fixed hues — deliberately NOT swapped by ThemeApplicator, so they read the
+        // same on every theme (values live in :root in globals.css). They carry their
+        // channels as `r g b` so Tailwind can still apply /alpha (a plain var() colour
+        // cannot take an opacity modifier and the utility is silently not generated).
+        //   status-ok / status-warn  connection-quality traffic light (needs three hues,
+        //                            --success and --neon-amber are one value in most themes)
+        //   group-*                  one hue per account group in the admin panel
+        //   paper                    an always-white tile; QR codes need a light quiet zone
+        'status-ok': 'rgb(var(--status-ok-rgb) / <alpha-value>)',
+        'status-warn': 'rgb(var(--status-warn-rgb) / <alpha-value>)',
+        'group-creator': 'rgb(var(--group-creator-rgb) / <alpha-value>)',
+        'group-premium': 'rgb(var(--group-premium-rgb) / <alpha-value>)',
+        'group-test': 'rgb(var(--group-test-rgb) / <alpha-value>)',
+        paper: 'rgb(var(--paper-rgb) / <alpha-value>)',
       },
       fontFamily: {
         // font-theme references the CSS var set by ThemeApplicator per theme

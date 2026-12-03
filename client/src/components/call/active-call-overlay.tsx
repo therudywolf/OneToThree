@@ -102,13 +102,14 @@ function getQualityDotColor(quality: { rtt: number | null; outgoingBitrate: numb
 
 // Solid, legible, semantically-correct status colors (issue #12).
 //
-// Deliberately NOT theme tokens, and the design-token linter flags them for it:
-// most palettes define --success and --neon-amber as the same value (#ffbf47),
-// so "connection is fine" and "connection is degrading" would render as one
-// colour. A traffic light needs three hues the token set does not carry.
+// Fixed-hue tokens (status-ok / status-warn), not theme-driven ones: most
+// palettes define --success and --neon-amber as the same value (#ffbf47), so
+// "connection is fine" and "connection is degrading" would render as one
+// colour. A traffic light needs three hues the palette tokens do not carry,
+// so these two live beside them and stay put when the theme changes.
 const DOT_COLORS = {
-  green: 'bg-[#22c55e]',
-  yellow: 'bg-[#f59e0b]',
+  green: 'bg-status-ok',
+  yellow: 'bg-status-warn',
   red: 'bg-neon-red',
 } as const
 

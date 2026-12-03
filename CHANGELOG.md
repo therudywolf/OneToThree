@@ -7,6 +7,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### 2026-12-03 — design-token linter passes under STRICT=1
+
+`node scripts/audit-security-lint.mjs` with `STRICT=1` (the
+`audit-security-design-tokens` job of `prod-checks`) counted 17 violations: 13
+palette literals in the admin panel and the login QR tile, 4 `bg-[#hex]` dots in
+the call overlay and the meeting participants panel. It reports 0 now. Nothing is
+meant to look different: every renamed utility compiles to the same colour
+(checked rule by rule on the built CSS).
+
+#### Changed
+- Six fixed-hue colour tokens next to the theme palette (`client/tailwind.config.ts`,
+  values in `:root` of `globals.css`): `status-ok` / `status-warn` (the
+  connection-quality traffic light), `group-creator` / `group-premium` /
+  `group-test` (account-group badges in the admin panel) and `paper` (the white
+  tile behind the login QR code). ThemeApplicator does not touch them, so they read
+  the same on every theme, which is what a traffic light and a scannable QR need;
+  `--success` and `--neon-amber` are one value in most palettes. They hold their
+  channels as `r g b` so `/alpha` still works: a plain `var()` colour cannot take an
+  opacity modifier in Tailwind 3 and the utility is not generated at all.
+
 ---
 
 ## [0.11.1] — 2026-12-03

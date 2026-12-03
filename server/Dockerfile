@@ -43,6 +43,9 @@ RUN npm run build --workspace project-13-server
 
 # --- runtime -----------------------------------------------------------------
 FROM node:22-alpine AS runner
+# The runtime only ever runs `node`. Drop npm/npx: the npm that ships in node:22 bundles cross-spawn 7.0.6
+# (CVE-2026-137199, Windows-only, flagged CRITICAL by trivy) and nothing here needs a package manager.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 RUN addgroup -g 1001 -S app && adduser -S app -u 1001 -G app
 WORKDIR /app/server
 # Production dependency tree, exactly as resolved from the workspace lockfile.

@@ -538,7 +538,7 @@ services:
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
-    image: livekit/livekit-server:v1.13.11
+    image: livekit/livekit-server:v1.13.1
     restart: unless-stopped
     network_mode: host
     cpu_shares: 2048

@@ -1,8 +1,8 @@
 # OneToThree
 
-**License: [GNU Affero General Public License v3.0 (AGPL-3.0-only)](./LICENSE)**
+**License: [PolyForm Noncommercial License 1.0.0](./LICENSE)** (source-available: non-commercial use, credit kept)
 
-### Zero-trust E2EE messenger — self-hosted, open-source, no phone number required
+### Zero-trust E2EE messenger — self-hosted, source-available, no phone number required
 
 ---
 
@@ -1000,18 +1000,18 @@ OneToThree ships as a full-featured PWA installable on Android and iOS.
 
 ## License
 
-OneToThree is free software: you can redistribute it and/or modify it under the
-terms of the **GNU Affero General Public License v3.0** as published by the Free
-Software Foundation.
+OneToThree is **source-available** under the **PolyForm Noncommercial License
+1.0.0**: you can read, run, self-host, fork and change it for any non-commercial
+purpose, with the credit kept; you cannot use it commercially (sell it, run it as
+a paid service, build it into a commercial product). It is not an open-source
+licence in the OSI sense.
 
-This is a **copyleft** license. If you modify OneToThree and run your modified
-version as a network service, you **must** make the complete source code of your
-modified version available to all users of that service under the same AGPLv3
-terms.
-
-- SPDX identifier: `AGPL-3.0-only`
-- Full text: [LICENSE](./LICENSE)
-- Copyright (C) 2026 therudywolf
+- SPDX identifier: `PolyForm-Noncommercial-1.0.0`
+- Full text: [LICENSE](./LICENSE); what is not covered: [NOTICE](./NOTICE)
+- Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
+- Earlier terms: until 3 December 2026 the code was distributed under the GNU Affero
+  General Public License v3.0 (AGPL-3.0-only); copies obtained before then stay
+  under it (last commit under it: [`eec54a1`](https://github.com/therudywolf/OneToThree/tree/eec54a16d5f86803a96c389a74c702c2a08becf2))
 
 ---
 

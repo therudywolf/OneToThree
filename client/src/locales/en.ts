@@ -1185,7 +1185,7 @@ const en = {
   'welcome.featureE2e': 'Only you and your contacts can read your messages',
   'welcome.featureSelfHosted': 'You control your data',
   'welcome.featureNoTracking': 'We never track who you talk to',
-  'welcome.licenseLink': 'License (MIT)',
+  'welcome.licenseLink': 'License (PolyForm Noncommercial)',
   'welcome.continue': 'Continue',
   'welcome.back': 'Back',
   'welcome.shellTitle': 'Shell',

@@ -7,6 +7,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### 2026-12-03 — licence changed to PolyForm Noncommercial 1.0.0
+
+The project moves from the GNU AGPL v3.0 to the PolyForm Noncommercial License
+1.0.0 (source-available): reading, running, self-hosting, forking and changing it
+is free for non-commercial purposes with the credit kept; commercial use is not
+allowed. Copies obtained before the change, v0.11.1 and earlier included, stay
+under the AGPL ([`eec54a1`](https://github.com/therudywolf/OneToThree/tree/eec54a16d5f86803a96c389a74c702c2a08becf2) is the last commit under it).
+Nothing in the behaviour of the app changes.
+
+#### Changed
+- `LICENSE` is the official text with the `Required Notice` line; new `NOTICE`
+  lists what the licence does not cover (name and logo, three sound files of
+  undocumented origin, the MediaPipe model, the Gradle wrapper) and the
+  third-party components that keep their own terms.
+- `SPDX-License-Identifier` and `Required Notice` in the header of every source
+  file that had an AGPL line; `license` in the four `package.json` files, both
+  lockfiles and `Cargo.toml`; `copyright` in `tauri.conf.json`.
+- README, README.ru, FOSS, FOSS.ru, CONTRIBUTING: the new terms in plain words and
+  a paragraph on the earlier versions. CONTRIBUTING: contributions come under the
+  same licence and the contributor lets the maintainer relicense them.
+- In the client: footer of the legal pages, the licence sentences of the terms and
+  the privacy policy (their "last updated" date is now 2026-12-03), and the two
+  unused `welcome.licenseLink` strings, which still said MIT.
+
 ### 2026-12-03 — design-token linter passes under STRICT=1
 
 `node scripts/audit-security-lint.mjs` with `STRICT=1` (the

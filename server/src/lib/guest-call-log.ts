@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 therudywolf
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 //
 // Per-room log of call guests — the ONLY trace a bodiless call guest leaves.
 // Accumulated in Redis while the room is live (approve → joined, webhook →

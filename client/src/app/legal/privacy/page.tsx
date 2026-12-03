@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 therudywolf
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 
 import type { Metadata } from 'next'
 
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'How OneToThree handles your data on onetothree.ru.',
 }
 
-const LAST_UPDATED = '2026-05-15'
+const LAST_UPDATED = '2026-12-03'
 
 export default function PrivacyPage() {
   return (
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         OneToThree is an end-to-end encrypted messenger. This page describes
         what data the publicly hosted instance at <code>onetothree.ru</code>{' '}
         processes. If you self-host the same code under
-        <a href="https://github.com/therudywolf/OneToThree"> AGPL-3.0</a>,
+        <a href="https://github.com/therudywolf/OneToThree"> PolyForm Noncommercial 1.0.0</a>,
         you are the data controller for your own deployment and this page
         does not apply to you.
       </p>
@@ -162,7 +162,7 @@ export default function PrivacyPage() {
       <p>
         Material changes to this policy will be announced in the changelog
         and via an in-app banner. The current text always lives at{' '}
-        <code>onetothree.ru/legal/privacy</code> and in the open-source
+        <code>onetothree.ru/legal/privacy</code> and in the public
         repo, so you can <code>git log</code> the diff.
       </p>
     </>

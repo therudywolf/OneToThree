@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 therudywolf
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 
 import type { Metadata } from 'next'
 
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Terms of service for the publicly hosted OneToThree instance.',
 }
 
-const LAST_UPDATED = '2026-05-15'
+const LAST_UPDATED = '2026-12-03'
 
 export default function TermsPage() {
   return (
@@ -21,12 +21,12 @@ export default function TermsPage() {
       <p>
         These terms govern your use of the publicly hosted OneToThree
         instance at <code>onetothree.ru</code>. The software itself is
-        open-source under{' '}
+        source-available under{' '}
         <a href="https://github.com/therudywolf/OneToThree/blob/main/LICENSE">
-          AGPL-3.0-only
+          PolyForm Noncommercial 1.0.0
         </a>
-        ; if you self-host it, the AGPL terms govern your obligations and
-        these service terms do not apply to you.
+        ; if you self-host it, that licence (non-commercial use only) governs
+        your obligations and these service terms do not apply to you.
       </p>
 
       <h2>1. Eligibility</h2>
@@ -113,8 +113,9 @@ export default function TermsPage() {
         </li>
         <li>
           We may shut down the public instance with at least 30 days'
-          notice. The source code remains AGPL so you can stand up your
-          own.
+          notice. The source code stays available under PolyForm
+          Noncommercial 1.0.0 so you can stand up your own for
+          non-commercial use.
         </li>
       </ul>
 

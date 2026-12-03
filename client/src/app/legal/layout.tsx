@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 therudywolf
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 
 import type { ReactNode } from 'react'
 import Link from 'next/link'
@@ -27,7 +27,7 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
         {children}
       </article>
       <footer className="mt-16 border-t border-neon-cyan/10 pt-4 font-mono text-[10px] uppercase tracking-widest text-text-muted">
-        OneToThree is open-source under AGPL-3.0-only. Source:{' '}
+        OneToThree is source-available under PolyForm Noncommercial 1.0.0. Source:{' '}
         <a
           href="https://github.com/therudywolf/OneToThree"
           className="hover:text-neon-cyan"

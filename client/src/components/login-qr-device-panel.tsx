@@ -506,8 +506,8 @@ export function LoginQrDevicePanel({ embedded = false }: { embedded?: boolean } 
                         isRetro
                           ? 'p13-classic-inset'
                           : isMd3
-                            ? 'rounded-[20px] bg-white'
-                            : 'border border-neon-cyan/25 bg-white'
+                            ? 'rounded-[20px] bg-paper'
+                            : 'border border-neon-cyan/25 bg-paper'
                       }`}
                     >
                       <QRCodeSVG

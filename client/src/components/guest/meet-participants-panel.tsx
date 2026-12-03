@@ -37,13 +37,14 @@ export type MeetParticipantRow = {
 }
 
 /**
- * Three hues, deliberately not theme tokens — most palettes in this repo define
- * `--success` and `--neon-amber` as the same value, so "fine" and "degrading"
- * would render identically. Same reasoning as DOT_COLORS in the call overlay.
+ * Three hues, from the fixed-hue tokens (status-ok / status-warn) rather than the
+ * theme palette — most palettes in this repo define `--success` and `--neon-amber`
+ * as the same value, so "fine" and "degrading" would render identically. Same
+ * reasoning as DOT_COLORS in the call overlay.
  */
 const QUALITY_DOT: Record<string, string> = {
-  excellent: 'bg-[#22c55e]',
-  good: 'bg-[#f59e0b]',
+  excellent: 'bg-status-ok',
+  good: 'bg-status-warn',
   poor: 'bg-neon-red',
   unknown: 'bg-text-muted/40',
 }

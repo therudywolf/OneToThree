@@ -52,11 +52,11 @@ const REPORTS_PAGE_SIZE = 100
 
 /** Account-group presentation — label (RU) + Tailwind classes, high → low. */
 const GROUP_META: Record<UserGroup, { label: string; cls: string }> = {
-  creator: { label: 'Создатель', cls: 'text-fuchsia-400 border-fuchsia-400/50' },
+  creator: { label: 'Создатель', cls: 'text-group-creator border-group-creator/50' },
   admin: { label: 'Администратор', cls: 'text-neon-amber border-neon-amber/50' },
-  premium: { label: 'Премиум', cls: 'text-yellow-300 border-yellow-300/50' },
+  premium: { label: 'Премиум', cls: 'text-group-premium border-group-premium/50' },
   regular: { label: 'Обычный', cls: 'text-text-muted border-text-muted/40' },
-  test: { label: 'Тестовый', cls: 'text-sky-400 border-sky-400/50' },
+  test: { label: 'Тестовый', cls: 'text-group-test border-group-test/50' },
 }
 /** Display order high → low privilege. */
 const GROUP_ORDER: UserGroup[] = ['creator', 'admin', 'premium', 'regular', 'test']
@@ -167,7 +167,7 @@ function UserDetailModal({ node, onClose, onBanToggle, onGroupChange, onExpunge,
                 {node.is_banned ? '[ REINTEGRATE ]' : '[ ISOLATE ]'}
               </button>
               {node.group === 'creator' ? (
-                <span className="flex items-center border border-fuchsia-400/40 px-3 py-1 text-[9px] uppercase tracking-widest text-fuchsia-400">
+                <span className="flex items-center border border-group-creator/40 px-3 py-1 text-[9px] uppercase tracking-widest text-group-creator">
                   [ СОЗДАТЕЛЬ · НЕИЗМЕНЯЕМО ]
                 </span>
               ) : (
@@ -182,7 +182,7 @@ function UserDetailModal({ node, onClose, onBanToggle, onGroupChange, onExpunge,
                         disabled={!!lockId || isCurrent || adminGated}
                         onClick={() => onGroupChange(node, g)}
                         title={adminGated ? 'Только создатель может назначать/снимать администраторов' : undefined}
-                        className={`border px-2 py-0.5 text-[8px] uppercase tracking-widest disabled:opacity-30 ${isCurrent ? `${GROUP_META[g].cls} bg-white/5` : 'border-border-strong text-text-muted hover:border-neon-cyan hover:text-neon-cyan'}`}
+                        className={`border px-2 py-0.5 text-[8px] uppercase tracking-widest disabled:opacity-30 ${isCurrent ? `${GROUP_META[g].cls} bg-paper/5` : 'border-border-strong text-text-muted hover:border-neon-cyan hover:text-neon-cyan'}`}
                       >
                         {GROUP_META[g].label}
                       </button>
@@ -582,7 +582,7 @@ export default function AdminPage() {
                     key={g}
                     type="button"
                     onClick={() => setGroupFilter(g)}
-                    className={`border px-2 py-1 text-[8px] font-semibold uppercase tracking-widest transition-colors ${active ? `${cls} bg-white/5` : 'border-border-strong text-text-muted/70 hover:border-neon-cyan hover:text-neon-cyan'}`}
+                    className={`border px-2 py-1 text-[8px] font-semibold uppercase tracking-widest transition-colors ${active ? `${cls} bg-paper/5` : 'border-border-strong text-text-muted/70 hover:border-neon-cyan hover:text-neon-cyan'}`}
                   >
                     {label} <span className="opacity-60">{count}</span>
                   </button>
@@ -611,7 +611,7 @@ export default function AdminPage() {
                       disabled={bulkBusy || gated}
                       onClick={() => void bulkSetGroup(g)}
                       title={gated ? 'Только создатель может назначать админов' : `Назначить «${GROUP_META[g].label}» выбранным`}
-                      className={`border px-2 py-0.5 text-[8px] uppercase tracking-widest hover:bg-white/5 disabled:opacity-30 ${GROUP_META[g].cls}`}
+                      className={`border px-2 py-0.5 text-[8px] uppercase tracking-widest hover:bg-paper/5 disabled:opacity-30 ${GROUP_META[g].cls}`}
                     >
                       {GROUP_META[g].label}
                     </button>

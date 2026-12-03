@@ -49,6 +49,7 @@ import { authorizeMetrics, metricsToken, renderMetrics } from './lib/metrics.js'
 import { requireSecret } from './lib/read-secret.js'
 import { getRedis } from './lib/redis.js'
 import { assertTotpWrapKeySecurityEnv } from './lib/totp-crypto.js'
+import { resolveTrustProxy } from './lib/trust-proxy.js'
 import { webviewCorsOrigins } from './lib/webview-origins.js'
 import { db } from './db/index.js'
 
@@ -139,19 +140,11 @@ export async function buildApp() {
    * loopback address — bypassing the rate-limit allowList below. With a hop
    * count, only the addresses appended by our own proxies are trusted.
    * Defaults to 1 in production (Caddy); set TRUST_PROXY=2 if also behind
-   * Cloudflare, or TRUST_PROXY=0 to disable.
+   * Cloudflare, or TRUST_PROXY=0 to disable. Passed to Fastify as a function
+   * that also requires the socket peer to be internal: Fastify 5.12+ ignores
+   * a plain number (see lib/trust-proxy.ts).
    */
-  const tp = process.env.TRUST_PROXY?.trim().toLowerCase()
-  let trustProxy: boolean | number
-  if (tp === '0' || tp === 'false') {
-    trustProxy = false
-  } else if (tp && /^\d+$/.test(tp)) {
-    trustProxy = Number(tp)
-  } else if (tp === 'true') {
-    trustProxy = 1
-  } else {
-    trustProxy = process.env.NODE_ENV === 'production' ? 1 : false
-  }
+  const trustProxy = resolveTrustProxy(process.env.TRUST_PROXY, process.env.NODE_ENV)
 
   const app = Fastify({
     // The hook counts warnings and errors as they are written (see

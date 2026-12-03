@@ -7,6 +7,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### 2026-12-03 — dependency security fixes
+
+`npm audit` on main reported 2 critical and 8 high advisories in the root lock,
+and the client's own lock (the one the web image is built from) had a similar
+set. Both locks now audit clean (`npm audit`: 0 at every level).
+
+#### Security
+- Direct bumps: fastify 5.8.5 → 5.12.8, zod 3.25 → 4.6 on the server (no code
+  changes needed), Capacitor 8.4 → 8.6, serwist and `@serwist/next` 9.5 → 9.6,
+  vitest 4.1.10 → 4.1.12, dompurify → 3.5.
+- Root overrides: `tar ^8.1.0` (the Capacitor CLI still asks for tar 7 and every
+  fix landed in 8.x; its `extract({ file, cwd })` call works unchanged),
+  `websocket-driver ^0.8.3` (firebase-admin → faye-websocket), `ws ^8.23.1`,
+  `js-yaml ^4.3.2`, `cross-spawn ^7.1.2`, `vite ^7.3.8`. The global
+  `glob ^10.4.6` override is gone: it pinned serwist and rimraf below the glob fix.
+- `client/package.json` carries the overrides its standalone lock needs.
+
+#### Fixed
+- **`TRUST_PROXY` works again on Fastify 5.12+.** Fastify now treats a numeric
+  `trustProxy` as "trust nothing", so after the bump `request.ip` would have been
+  Caddy's address for every request and all anonymous traffic would have shared
+  one rate-limit bucket. `server/src/lib/trust-proxy.ts` passes a trust function
+  instead: the same hop count, and the socket peer must be loopback or a private
+  address. A client that reaches the published API port directly can no longer
+  pick its IP through `X-Forwarded-For`. Tests: `server/src/lib/trust-proxy.test.ts`.
+
 ### 2026-11-16 — web reaches the api by container name
 
 Docker's DNS on the shared `edge` network returned two addresses for the alias

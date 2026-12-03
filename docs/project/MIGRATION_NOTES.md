@@ -109,6 +109,13 @@
   `STRICT=1 npm run audit:security:strict` проходит.
 - Theme token enforcement (no hardcoded colors, no `[#hex]` literals) is handled
   by `scripts/audit-security-lint.mjs` (`STRICT=1` mode).
+- 2026-12-03: последние 17 нарушений ушли в **фиксированные токены** —
+  `status-ok`, `status-warn` (светофор качества связи), `group-creator`,
+  `group-premium`, `group-test` (бейджи групп в админке), `paper` (белая плитка
+  под QR). Они не зависят от темы (ThemeApplicator их не трогает; значения — в
+  `:root` в `globals.css`) и лежат как каналы `r g b`, чтобы работал `/alpha`:
+  обычный `var()`-цвет в Tailwind 3 не принимает модификатор прозрачности, и
+  утилита просто не генерируется.
 
 ## Фаза 3.1 — библиотека Double Ratchet
 

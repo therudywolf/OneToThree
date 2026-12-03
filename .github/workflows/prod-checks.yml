@@ -102,6 +102,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
+        with:
+          # The default list also asks for the obsolete `tools` package, which the
+          # current cmdline-tools no longer has: the step failed before the build.
+          packages: platform-tools
       - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - run: npm ci
       - run: npm run android:build:debug

@@ -54,6 +54,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The default list also asks for the obsolete `tools` package, which the
+          # current cmdline-tools no longer has: the step failed before the build.
+          packages: platform-tools
 
       - name: Install root dependencies
         run: npm ci --no-audit --no-fund

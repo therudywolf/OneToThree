@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 therudywolf
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 //
 // Per-call E2EE session id + room-key derivation, shared between the member
 // token path (routes/call.ts) and the guest grant path (routes/guest.ts) so an

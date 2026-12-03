@@ -5,11 +5,11 @@
 ![Version](https://img.shields.io/badge/version-0.11.1-4c8bf5)
 ![Status](https://img.shields.io/badge/status-beta-f59e0b)
 ![Platforms](https://img.shields.io/badge/platforms-web%20·%20Android%20·%20desktop-8b5cf6)
-[![License](https://img.shields.io/badge/license-AGPL--3.0--only-22c55e)](LICENSE)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-4c8bf5)](LICENSE)
 
 Self-hosted end-to-end encrypted messenger. The server stores only ciphertext, and private keys never leave the browser.
 
-AGPL-3.0-only applies to reuse, modification, and network deployment of derived versions.
+Source-available under the PolyForm Noncommercial License 1.0.0: free for non-commercial use with the credit kept, no commercial use ([License](#license)).
 
 **[Русская документация → README.ru.md](./README.ru.md)**
 
@@ -498,10 +498,13 @@ For the full threat model, cryptographic details, and security audit findings, s
 
 ## License
 
-OneToThree is licensed under the **GNU Affero General Public License v3.0** (AGPLv3).
-- ✅ Free to use, modify, and self-host
-- ✅ You can fork and create your own version
-- ⚠️ If you run a modified version as a network service, you **must** publish your source code under AGPLv3
-- ⚠️ Derivative works must also be AGPLv3
+OneToThree is licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)** (SPDX: `PolyForm-Noncommercial-1.0.0`). It is a *source-available* licence, not an open-source one: you can read, run and change the code, but not make money from it.
+
+- ✅ Read, run, self-host, fork and change it for any non-commercial purpose: personal use, hobby, study, research, charities, schools, public bodies
+- ✅ Keep the credit: the line `Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)` stays with every copy and every copy of your changes ([NOTICE](./NOTICE)), together with the licence text or its URL; say what you changed
+- ⛔ No commercial use: you cannot sell it, run it as a paid service, or build it into a commercial product
+- ⚠️ The name OneToThree, the logo and a few third-party files are not covered ([NOTICE](./NOTICE))
+
+**Earlier versions.** Until 3 December 2026 OneToThree was distributed under the GNU Affero General Public License v3.0 (AGPL-3.0-only). The change takes nothing back: copies obtained before it, v0.11.1 and earlier included, stay under the AGPL for whoever holds them. The last commit under it is [`eec54a1`](https://github.com/therudywolf/OneToThree/tree/eec54a16d5f86803a96c389a74c702c2a08becf2).
 
 See [LICENSE](./LICENSE) for full terms.

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 //
 // Two guards on POST /api/messages/send that are easy to delete by accident:
 //

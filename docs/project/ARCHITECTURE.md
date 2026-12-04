@@ -21,7 +21,7 @@ ECDSA P-256 challenge-response — no passwords.
 
 ## Encryption model
 
-**Vault**: Private keys are stored as PBKDF2 (600k iterations) + AES-256-GCM blobs in localStorage. Optionally synced server-side as an opaque blob (server cannot decrypt). Vault unlock triggers ECDH key re-upload.
+**Vault**: Private keys are stored in localStorage as AES-256-GCM blobs. The wrap key is derived from the vault password/PIN with Argon2id (RFC 9106; defaults t=3, m=64 MiB, p=1, 32-byte output, random 16-byte salt and 12-byte IV). Vault v5 also binds the version and Argon2 parameters as AES-GCM additional data. Older blobs stay readable (v1-v3: PBKDF2-SHA256 with 210k or 600k iterations; v4: Argon2id without the additional data) and are re-sealed to the current version on unlock. The recovery-phrase and biometric slots use a lighter Argon2id setting (t=2, m=8 MiB, p=1). See `client/src/lib/vault.ts`. Optionally synced server-side as an opaque blob (server cannot decrypt). Vault unlock triggers ECDH key re-upload.
 
 **Direct (1:1) and Self (Saved Messages) — fan-out per-device encryption**:
 1. Sender fetches ECDH public keys for all devices of both participants via `GET /users/:id/devices`

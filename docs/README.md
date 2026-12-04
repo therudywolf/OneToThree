@@ -2,6 +2,18 @@
 
 Project documentation is grouped by purpose so the repository root stays focused on entrypoints and runtime configuration.
 
+## Start here
+
+Each topic has an English and a Russian file (`name.md`, `name.ru.md`).
+
+- `features.md` — the full feature list.
+- `architecture.md` — who talks to whom (Mermaid), what is encrypted where, the stack.
+- `security-model.md` — the zero-trust server model in short; the full text is `../SECURITY.md`.
+- `production.md` — the full production edition: DNS, firewall, `./startup.sh`, first run.
+- `operations.md` — updating, backup and restore, troubleshooting.
+- `android.md`, `desktop.md`, `downloads.md` — the clients and what a release really carries.
+- `roadmap.md`, `license.md`.
+
 ## Project
 
 - `project/ARCHITECTURE.md` — system architecture and component boundaries.
@@ -36,6 +48,6 @@ Project documentation is grouped by purpose so the repository root stays focused
 ## Releases
 
 Prebuilt clients for each release are on [GitHub Releases](https://github.com/therudywolf/OneToThree/releases):
-Android APK, Windows installer (`.exe`), macOS `.dmg`, and Linux `.deb` + `.AppImage`,
-each with a `.sha256`. Desktop bundles are not code-signed.
+the Android APK with its `.sha256` (v0.11.1 carries nothing else; see `downloads.md`).
+Desktop bundles are not code-signed.
 Locally built Android APKs are also kept in `releases/android/` (gitignored).

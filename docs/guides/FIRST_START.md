@@ -257,7 +257,7 @@ Run through this checklist:
 - [ ] Check `https://api.your-domain.com/health` — returns a response
 - [ ] Test a voice call between two devices (requires two accounts)
 
-If anything fails, check the [Troubleshooting](../../README.md#troubleshooting) section in the README.
+If anything fails, check the [Troubleshooting](../operations.md#troubleshooting) section of the operations guide.
 
 ---
 

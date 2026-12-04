@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 therudywolf
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 //
 // Guest sweeper — the project's first background janitor
 // (docs/project/GUEST_MODE_CONCEPT.ru.md §4.3, §6.4).

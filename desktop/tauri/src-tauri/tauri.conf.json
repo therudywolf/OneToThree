@@ -42,7 +42,7 @@
     "longDescription": "OneToThree desktop client. Connects to your self-hosted OneToThree server with end-to-end encryption.",
     "publisher": "therudywolf",
     "homepage": "https://onetothree.ru",
-    "copyright": "Copyright (C) 2026 therudywolf",
+    "copyright": "Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

@@ -530,11 +530,15 @@ services:
   #     the reverse proxy is a container (~/infra/caddy) and reaches the SFU at
   #     host.docker.internal:7880, i.e. the docker bridge gateway, not loopback.
   livekit:
-    # Drop all Linux capabilities: the SFU binds only high ports (7880 signaling,
-    # 7881 ICE/TCP, and the UDP media range — all >1024) and the distroless image
-    # already runs as a non-root user, so it needs no capabilities. Mirrors
+    # Drop all Linux capabilities and run as non-root: the SFU binds only high ports
+    # (7880 signaling, 7881 ICE/TCP, and the UDP media port — all >1024), so it needs
+    # neither. The image does NOT start as non-root by itself (it is Alpine based, not
+    # distroless: it ships a shell and `ip`, which the entrypoint uses), hence the
+    # explicit user. 65532 is the conventional "nonroot" uid; the mounted config,
+    # entrypoint and secret files must be readable by it (mode 0644). Mirrors
     # db/redis/minio hardening. A live SFU group call MUST be re-verified after
     # deploy.
+    user: "65532:65532"
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
@@ -564,7 +568,7 @@ services:
       - ./docker/livekit/entrypoint.sh:/usr/local/bin/forest-entrypoint.sh:ro
     entrypoint: ['/usr/local/bin/forest-entrypoint.sh']
     command: ['--config', '/etc/livekit.yaml']
-    # Image is distroless/minimal: no bash; idle mode has no listener on :7880.
+    # Minimal image (no bash, only busybox sh); idle mode has no listener on :7880.
     # Rely on restart policy; group calls fall back to P2P/TURN when SFU is down.
     healthcheck:
       disable: true

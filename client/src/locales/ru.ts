@@ -1187,7 +1187,7 @@ const ru = {
   'welcome.featureE2e': 'Ваши сообщения можете прочитать только вы и ваши собеседники',
   'welcome.featureSelfHosted': 'Вы управляете своими данными',
   'welcome.featureNoTracking': 'Мы никогда не отслеживаем, с кем вы общаетесь',
-  'welcome.licenseLink': 'Лицензия (MIT)',
+  'welcome.licenseLink': 'Лицензия (PolyForm Noncommercial)',
   'welcome.continue': 'Продолжить',
   'welcome.back': 'Назад',
   'welcome.shellTitle': 'Оболочка',

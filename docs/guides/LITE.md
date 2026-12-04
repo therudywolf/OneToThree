@@ -9,7 +9,7 @@ installer asks a few questions and does the rest.
 ## Prerequisites
 
 - **Docker** + Docker Compose v2 — https://docs.docker.com/get-docker/
-- **Node.js 18+** (to run the installer) — https://nodejs.org/
+- **Node.js 20.9+** (to run the installer) — https://nodejs.org/
 
 ## Install
 
@@ -222,7 +222,7 @@ Lite поднимает **твой** мессенджер со сквозным 
 ## Требования
 
 - **Docker** + Docker Compose v2 — https://docs.docker.com/get-docker/
-- **Node.js 18+** (для установщика) — https://nodejs.org/
+- **Node.js 20.9+** (для установщика) — https://nodejs.org/
 
 ## Установка
 

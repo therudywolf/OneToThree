@@ -69,6 +69,84 @@ unset LIVEKIT_API_KEY LIVEKIT_API_SECRET LIVEKIT_API_KEY_VAL LIVEKIT_API_SECRET_
 NODE_IP_VAL="${LIVEKIT_NODE_IP:-${TURN_EXTERNAL_IP:-}}"
 
 # ---------------------------------------------------------------------------
+# Optional: keep the UDP media mux off some host interfaces.
+#
+# Under host networking LiveKit binds rtc.udp_port (50000) on the address of
+# EVERY host interface. Two interfaces that carry the SAME address -- e.g. a pair
+# of VPN tunnels the provider numbers identically -- make the second bind fail
+# ("listen udp 10.2.0.2:50000: bind: address already in use") and the SFU never
+# starts. The running container does not notice; it bites the next time the
+# container is recreated or the host reboots.
+#
+# LIVEKIT_EXCLUDE_INTERFACES is a comma- or space-separated list of interface
+# names (see `ip -o link`) that LiveKit must leave alone; it becomes
+# rtc.interfaces.excludes. Empty (the default) changes nothing. livekit.yaml is
+# read literally (no ${VAR} substitution), so the names are spliced into a copy
+# of the file at the "# LIVEKIT_EXCLUDE_INTERFACES" marker line under `rtc:`, and
+# that copy is passed as --config. A custom livekit.yaml needs the same marker.
+# ---------------------------------------------------------------------------
+if [ -n "${LIVEKIT_EXCLUDE_INTERFACES:-}" ]; then
+  case "${LIVEKIT_EXCLUDE_INTERFACES}" in
+    *[!A-Za-z0-9._:@,' '-]*)
+      echo "[livekit-entrypoint] ERROR: LIVEKIT_EXCLUDE_INTERFACES may only hold interface names (letters, digits, . _ : @ -) separated by commas or spaces." >&2
+      exit 1
+      ;;
+  esac
+  EXCLUDE_IFACES="$(printf '%s' "${LIVEKIT_EXCLUDE_INTERFACES}" | tr ',' ' ')"
+
+  SRC_CONFIG=""
+  PREV=""
+  for ARG in "$@"; do
+    if [ "${PREV}" = "--config" ]; then SRC_CONFIG="${ARG}"; fi
+    PREV="${ARG}"
+  done
+  if [ -z "${SRC_CONFIG}" ] || [ ! -r "${SRC_CONFIG}" ]; then
+    echo "[livekit-entrypoint] ERROR: LIVEKIT_EXCLUDE_INTERFACES is set but there is no readable '--config <file>' argument to splice it into." >&2
+    exit 1
+  fi
+  GEN_CONFIG="$(mktemp /tmp/livekit-config.XXXXXX)" || {
+    echo "[livekit-entrypoint] ERROR: cannot create a temporary config in /tmp (read-only filesystem? mount a tmpfs there)." >&2
+    exit 1
+  }
+
+  CR="$(printf '\r')"
+  FOUND=0
+  while IFS= read -r LINE || [ -n "${LINE}" ]; do
+    LINE="${LINE%"${CR}"}"
+    IS_MARKER=0
+    case "${LINE}" in
+      *'# LIVEKIT_EXCLUDE_INTERFACES')
+        INDENT="${LINE%%#*}"
+        # the marker counts only on a line of its own (nothing but spaces before the #)
+        if [ -z "$(printf '%s' "${INDENT}" | tr -d ' ')" ]; then IS_MARKER=1; fi
+        ;;
+    esac
+    if [ "${IS_MARKER}" = 1 ]; then
+      printf '%sinterfaces:\n%s  excludes:\n' "${INDENT}" "${INDENT}"
+      for IFACE in ${EXCLUDE_IFACES}; do
+        printf '%s    - %s\n' "${INDENT}" "${IFACE}"
+      done
+      FOUND=1
+    else
+      printf '%s\n' "${LINE}"
+    fi
+  done < "${SRC_CONFIG}" > "${GEN_CONFIG}"
+  if [ "${FOUND}" != 1 ]; then
+    echo "[livekit-entrypoint] ERROR: LIVEKIT_EXCLUDE_INTERFACES is set but ${SRC_CONFIG} has no '# LIVEKIT_EXCLUDE_INTERFACES' marker line under rtc:." >&2
+    exit 1
+  fi
+
+  # Rebuild the argument list with the generated copy in place of the original --config file.
+  PREV=""
+  for ARG in "$@"; do
+    shift
+    if [ "${PREV}" = "--config" ]; then set -- "$@" "${GEN_CONFIG}"; else set -- "$@" "${ARG}"; fi
+    PREV="${ARG}"
+  done
+  echo "[livekit-entrypoint] leaving these interfaces out of the UDP media bind: ${EXCLUDE_IFACES}" >&2
+fi
+
+# ---------------------------------------------------------------------------
 # Keep the PLAINTEXT signaling port off the public interface.
 #
 # 7880 is HTTP/WS: reached directly it carries the room JWT in the clear and

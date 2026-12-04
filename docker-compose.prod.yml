@@ -558,6 +558,11 @@ services:
       # uses via TURN_EXTERNAL_IP). Without it, host networking makes LiveKit
       # advertise every docker bridge as a bogus candidate.
       LIVEKIT_NODE_IP: ${TURN_EXTERNAL_IP:-}
+      # Optional, empty by default (= LiveKit's own behaviour): host interfaces LiveKit
+      # must not bind its UDP media port to, comma-separated (see entrypoint.sh).
+      # Needed when two host interfaces carry the same address (e.g. a pair of VPN
+      # tunnels): the second bind fails and LiveKit never starts after a recreate or reboot.
+      LIVEKIT_EXCLUDE_INTERFACES: ${LIVEKIT_EXCLUDE_INTERFACES:-}
     volumes:
       - ./docker/livekit/livekit.yaml:/etc/livekit.yaml:ro
       - ./docker/livekit/entrypoint.sh:/usr/local/bin/forest-entrypoint.sh:ro

@@ -28,6 +28,9 @@ bind_addresses:
   - ''
 
 rtc:
+  # LIVEKIT_EXCLUDE_INTERFACES
+  # ^ marker line, keep it on its own line under `rtc:`. entrypoint.sh replaces it with
+  # `interfaces: excludes: [...]` when the LIVEKIT_EXCLUDE_INTERFACES env var is set; empty = stays a comment.
   # Single-port UDP mux: only UDP 50000 must be open in the firewall (plus the
   # TCP 7881 fallback). Simpler than a port range and enough for the SFU mux.
   # NB: do NOT also set port_range_start/end — combining them with udp_port made

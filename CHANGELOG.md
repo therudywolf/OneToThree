@@ -7,6 +7,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### 2026-12-05 — `deploy.sh` reads `.env.prod`
+
+`deploy.sh` ran compose without `--env-file`, so `docker-compose.prod.yml` was interpolated
+from `./.env`. On a host where that file lags `.env.prod`, `METRICS_TOKEN: ${METRICS_TOKEN:-}`
+resolved to an empty string and overrode the `env_file` value: the api never registered
+`GET /metrics` and the scrape alert fired until the stack was redeployed with
+`scripts/deploy-prod.sh`.
+
+#### Fixed
+- Every compose call in `deploy.sh` (image snapshot, `pg_dump`, `up`, the printed rollback
+  commands) passes `--env-file .env.prod`, the file `scripts/deploy-prod.sh` and the api/web
+  `env_file` entries already use. The script stops before doing anything if `.env.prod` is
+  missing.
+
 ### 2026-12-03 — LiveKit: `LIVEKIT_EXCLUDE_INTERFACES`
 
 With host networking LiveKit binds its UDP media port (`rtc.udp_port`) on the address of

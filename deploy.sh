@@ -22,13 +22,20 @@
 #   # fast — restore the previous images, no rebuild:
 #   docker image tag forestmessenger-api:rollback forestmessenger-api:latest
 #   docker image tag forestmessenger-web:rollback forestmessenger-web:latest
-#   docker compose -f docker-compose.prod.yml up -d --no-build api web
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --no-build api web
 #   # or roll the code back and redeploy:
 #   git reset --hard <previous-sha> && ./deploy.sh --skip-pull
 #   # undo a destructive migration from the pre-deploy snapshot:
 #   gunzip -c backups/predeploy-db-<stamp>.sql.gz \
-#     | docker compose -f docker-compose.prod.yml exec -T db psql -U forest -d forest
+#     | docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T db psql -U forest -d forest
 # The exact commands for the last run are printed when the deploy finishes.
+#
+# Every compose call passes --env-file .env.prod, the file the api/web
+# env_file entries and scripts/deploy-prod.sh read. Without it compose
+# interpolates docker-compose.prod.yml from ./.env, and an entry such as
+# `METRICS_TOKEN: ${METRICS_TOKEN:-}` turns into "" whenever .env lags
+# .env.prod, overriding the env_file value (2026-12-05: GET /metrics was
+# never registered and the scrape alert fired).
 #
 # Run from the project root on the server.
 
@@ -37,6 +44,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 COMPOSE_FILE="docker-compose.prod.yml"
+ENV_FILE=".env.prod"
+COMPOSE=(docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE")
 
 # Ephemeral resources for the pre-deploy test gate. Kept at script scope so the
 # EXIT trap can always tear them down, even on an aborted run.
@@ -131,7 +140,7 @@ run_test_suites() {
 snapshot_images() {
   local svc img tagged=0
   for svc in api web; do
-    img="$(docker compose -f "$COMPOSE_FILE" images -q "$svc" 2>/dev/null | head -n1)" || img=""
+    img="$("${COMPOSE[@]}" images -q "$svc" 2>/dev/null | head -n1)" || img=""
     if [[ -n "$img" ]]; then
       docker image tag "$img" "forestmessenger-${svc}:rollback"
       tagged=1
@@ -151,13 +160,13 @@ snapshot_database() {
   mkdir -p backups
   DB_SNAPSHOT="backups/predeploy-db-$(date -u +%Y%m%d-%H%M%S).sql.gz"
 
-  if ! docker compose -f "$COMPOSE_FILE" exec -T db \
+  if ! "${COMPOSE[@]}" exec -T db \
        pg_isready -U "${POSTGRES_USER:-forest}" >/dev/null 2>&1; then
     log "starting the db service for the pre-migrate snapshot..."
-    docker compose -f "$COMPOSE_FILE" up -d db >/dev/null 2>&1 || true
+    "${COMPOSE[@]}" up -d db >/dev/null 2>&1 || true
     local ready=0 i
     for i in $(seq 1 30); do
-      if docker compose -f "$COMPOSE_FILE" exec -T db \
+      if "${COMPOSE[@]}" exec -T db \
          pg_isready -U "${POSTGRES_USER:-forest}" >/dev/null 2>&1; then
         ready=1
         break
@@ -168,7 +177,7 @@ snapshot_database() {
   fi
 
   local tmp="${DB_SNAPSHOT}.partial"
-  if docker compose -f "$COMPOSE_FILE" exec -T db sh -c \
+  if "${COMPOSE[@]}" exec -T db sh -c \
        'PGPASSWORD="$(cat /run/secrets/postgres_password 2>/dev/null)" pg_dump --clean --if-exists -U "${POSTGRES_USER:-forest}" -d "${POSTGRES_DB:-forest}"' \
        | gzip -c > "$tmp"; then
     mv "$tmp" "$DB_SNAPSHOT"
@@ -185,6 +194,7 @@ snapshot_database() {
 # --- main ---------------------------------------------------------------------
 
 [[ -f "$COMPOSE_FILE" ]] || die "$COMPOSE_FILE not found — run from project root"
+[[ -f "$ENV_FILE" ]] || die "$ENV_FILE not found — the stack reads its settings from it (template: config/env/.env.prod.example)"
 
 PREV_SHA="$(git rev-parse --short=8 HEAD 2>/dev/null || printf 'unknown')"
 
@@ -225,10 +235,10 @@ log "APP_VERSION=$APP_VERSION  GIT_SHA=$GIT_SHA  BUILT_AT=$BUILT_AT"
 
 if [[ "$MODE" == "full" ]]; then
   log "rebuilding the entire stack"
-  docker compose -f "$COMPOSE_FILE" up -d --build
+  "${COMPOSE[@]}" up -d --build
 else
   log "rebuilding api + web (db-migrate runs migrations as a dependency)"
-  docker compose -f "$COMPOSE_FILE" up -d --build api web
+  "${COMPOSE[@]}" up -d --build api web
 fi
 
 log "waiting for api to settle..."
@@ -253,14 +263,14 @@ cat <<ROLLBACK
   # fast image rollback (no rebuild):
   docker image tag forestmessenger-api:rollback forestmessenger-api:latest
   docker image tag forestmessenger-web:rollback forestmessenger-web:latest
-  docker compose -f ${COMPOSE_FILE} up -d --no-build api web
+  docker compose -f ${COMPOSE_FILE} --env-file ${ENV_FILE} up -d --no-build api web
 
   # code rollback:
   git reset --hard ${PREV_SHA} && ./deploy.sh --skip-pull
 
   # restore the database (only if a migration must be undone):
   gunzip -c ${DB_SNAPSHOT:-backups/predeploy-db-<stamp>.sql.gz} \\
-    | docker compose -f ${COMPOSE_FILE} exec -T db psql -U forest -d forest
+    | docker compose -f ${COMPOSE_FILE} --env-file ${ENV_FILE} exec -T db psql -U forest -d forest
 ROLLBACK
 
 ok "deploy complete"

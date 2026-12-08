@@ -116,7 +116,7 @@ The design protects against:
 - **Frontend:** Login history (last 10 events) and active sessions list with revocation available in Settings → Security / Devices tabs.
 
 ### Encryption Key Management
-- **Vault key:** Never leaves the client. PBKDF2-derived AES key wraps ECDSA/ECDH private keys.
+- **Vault key:** Never leaves the client. An Argon2id-derived AES key wraps the ECDSA/ECDH private keys (vault v5; legacy vaults used PBKDF2).
 - **Private key:** Stored encrypted in localStorage vault blob; also synced to server as opaque encrypted data.
 - **IndexedDB:** Media cache (Dexie) stores decrypted blobs; cleared on logout via `wipeAllClientLocalState()`.
 - **Fix applied:** Logout now calls `wipeAllClientLocalState()` to clear all IndexedDB databases (media cache, message cache, WebAuthn metadata), localStorage, and sessionStorage.

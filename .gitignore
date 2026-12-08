@@ -128,15 +128,6 @@ AGENTS.md
 .env.*
 !.env.example
 !.env.*.example
-
-# Keys, sessions and VPN configs
-*.session
-*.session-journal
-*.jks
-*.keystore
-google-services.json
-*.ovpn
-wg*.conf
 !.env.sample
 !.env.secret.example
 !.env.local.example
@@ -161,6 +152,15 @@ docker.db.env
 credentials.json
 *credentials*.json
 !*credentials*.example.json
+
+# Keys, sessions and VPN configs
+*.session
+*.session-journal
+*.jks
+*.keystore
+google-services.json
+*.ovpn
+wg*.conf
 
 
 # Native build-tooling lockfiles (Capacitor/Tauri CLIs) — pure dev tooling,

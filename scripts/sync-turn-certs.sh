@@ -3,7 +3,7 @@
 # location coturn reads on container startup.
 #
 # Run once after the first successful ACME issuance, and then from cron
-# (`0 4 * * * ~/stacks/onetothree.ru/scripts/sync-turn-certs.sh --quiet`).
+# (`0 4 * * * <deploy-dir>/scripts/sync-turn-certs.sh --quiet`).
 #
 # Exit 0 on success, non-zero otherwise.
 set -euo pipefail
@@ -145,8 +145,8 @@ fi
 # out of the running Caddy container, so fall back to that instead of failing.
 #
 # Only the Caddy container itself: other containers mount the same volume too
-# (on forestserver nextdns-dot, a CoreDNS image without a shell). `docker ps`
-# lists the newest container first, so once nextdns-dot was recreated (18.11.2026)
+# (for example a CoreDNS image without a shell). `docker ps`
+# lists the newest container first, so once such a container was recreated
 # it became "the first container with this volume", `docker exec ... sh` failed
 # with 127 under `set -e`, and the nightly sync stopped working silently.
 # CADDY_CONTAINER is a name filter (substring), the default matches infra-caddy

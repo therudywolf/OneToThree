@@ -6,7 +6,9 @@
 [![Licence](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-4c8bf5)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-web%20·%20Android%20·%20desktop-8b5cf6)
 
-A self-hosted messenger with end-to-end encryption for you, your family or a small team. You run the server. It stores ciphertext, public keys and chat metadata, and the private keys never leave the browser or the app. Status: beta.
+A self-hosted messenger with end-to-end encryption for you, your family or a small team. You run the server. It stores ciphertext, public keys and chat metadata, and the private keys never leave the browser or the app.
+
+> **Status:** beta (v0.11.1). Web and Android are the working platforms, and the Android APK is the only published build. Desktop builds for Windows and Linux are not published; build them from source.
 
 ![Desktop client: chat list with a group and two direct chats, a conversation between two people](docs/img/chat.png)
 

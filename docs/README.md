@@ -8,7 +8,7 @@ Each topic has an English and a Russian file (`name.md`, `name.ru.md`).
 
 - `features.md` — the full feature list.
 - `architecture.md` — who talks to whom (Mermaid), what is encrypted where, the stack.
-- `security-model.md` — the zero-trust server model in short; the full text is `../SECURITY.md`.
+- `security-model.md` — the zero-trust server model with threat model, cryptographic details and audit notes; the disclosure policy is `../SECURITY.md`.
 - `production.md` — the full production edition: DNS, firewall, `./startup.sh`, first run.
 - `operations.md` — updating, backup and restore, troubleshooting.
 - `android.md`, `desktop.md`, `downloads.md` — the clients and what a release really carries.

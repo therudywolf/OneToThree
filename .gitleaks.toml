@@ -1,10 +1,10 @@
-title = "therudywolf workspace gitleaks"
+title = "OneToThree gitleaks"
 
 [extend]
 useDefault = true
 
 [allowlist]
-description = "Examples, docs, and known-safe patterns"
+description = "Example env files and known-safe test fixtures"
 paths = [
   '''\.env\.example$''',
   '''\.env\..*\.example$''',
@@ -16,12 +16,10 @@ paths = [
   '''\.secrets\.baseline$''',
   '''secrets\.h\.example$''',
   '''\.gitleaks\.toml$''',
-  '''_security-templates/''',
-  '''_git-history-backups-''',
+  # Android instrumented test: a literal round-tripped through the encrypted store.
+  '''mobile/capacitor/android/app/src/androidTest/java/ru/onetothree/app/SecureStoreTest\.java$''',
 ]
 regexes = [
-  '''(?i)(example|changeme|placeholder|your_|redacted|dummy|sample|xxxxxxxx)''',
-  '''ghp_xxxxxxxx''',
-  '''BOT_TOKEN=\s*$''',
-  '''TELEGRAM_BOT_TOKEN=\s*$''',
+  # Placeholders used in config/env/docker.db.env.example
+  '''postgres://YOUR_USER:YOUR_PASSWORD@''',
 ]

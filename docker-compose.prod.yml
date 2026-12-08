@@ -342,7 +342,7 @@ services:
         # ECONNREFUSED 127.0.0.1:8080 (the Next proxy can't reach the API).
         # The api's CONTAINER NAME, not the alias `api`: web sits on the shared
         # `edge` network, where other stacks can publish the same alias
-        # (wolf4x-cloud-api does). Docker's DNS then returns both addresses and
+        # (another stack's container does). Docker's DNS then returns both addresses and
         # about half of the fresh connections land on the wrong service and get a
         # 404. `name: forestmessenger` above fixes the container name. Changing the
         # value means REBUILDING web: the rewrite is serialized at build time.

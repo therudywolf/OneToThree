@@ -38,3 +38,7 @@ thiserror = "1"
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]
+
+# GHSA-wrw7-89jp-8q8g: GTK3 still requires glib 0.18.x. See vendor/GLIB-NOTICE.md.
+[patch.crates-io]
+glib = { path = "vendor/glib-0.18.5" }

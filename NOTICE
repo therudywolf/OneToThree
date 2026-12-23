@@ -19,6 +19,9 @@ Earlier terms
   included, stay under that licence. The last commit under it: 8e6731ad5f9833197f3160b59f67471a64235361
 
 Not covered by this licence (their own terms apply, or the origin is not documented)
+  - Vendored Rust glib 0.18.5, including the upstream security fix, is MIT-licensed.
+    See desktop/tauri/src-tauri/vendor/GLIB-NOTICE.md and the LICENSE and COPYRIGHT
+    files under desktop/tauri/src-tauri/vendor/glib-0.18.5/.
   - The OneToThree name, the wolf logo (client/public/wolf-logo.png) and the icons made from it
     (client/public/icon-*.png, client/src/app/icon.png, desktop/tauri/src-tauri/icons/, the launcher
     and splash images of the Android app): not licensed for reuse. A fork uses its own name and artwork.

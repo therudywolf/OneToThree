@@ -2,6 +2,10 @@
 
 **English** · [Русский](README.ru.md)
 
+<p align="center">
+  <img src="docs/readme/cover.en.webp" width="720" alt="OneToThree · messenger for families and small teams, official V2 logo">
+</p>
+
 [![Release](https://img.shields.io/github/v/release/therudywolf/OneToThree?color=4c8bf5)](https://github.com/therudywolf/OneToThree/releases/latest)
 [![Licence](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-4c8bf5)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-web%20·%20Android%20·%20desktop-8b5cf6)

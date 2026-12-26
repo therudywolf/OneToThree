@@ -124,7 +124,7 @@ set. Both locks now audit clean (`npm audit`: 0 at every level).
 ### 2026-11-16 — web reaches the api by container name
 
 Docker's DNS on the shared `edge` network returned two addresses for the alias
-`api` — ours and wolf4x-cloud-api's — so about half of the fresh connections the
+`api` — ours and another stack's — so about half of the fresh connections the
 web container opened to `http://api:8080` landed on the other stack and got a
 404 (measured from inside web: 10 of 20 and 11 of 20 requests).
 

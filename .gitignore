@@ -79,14 +79,9 @@ yarn-error.log*
 
 # Vercel / misc
 .vercel
-.cursor/
-# Ignore local agent state (settings.local.json, worktrees/) but TRACK shared,
-# reusable agent workflows (e.g. the codebase bug-hunt).
-.claude/*
 .idea/
 .vscode/
 *.pem
-*.codex-temp.*
 
 # PWA / next-pwa generated (regenerated on build)
 **/public/sw.js
@@ -100,13 +95,13 @@ test-results/
 blob-report/
 **/playwright/.cache/
 
-# Agent scratch directories
+# Local scratch directory
 .agent-tmp/
 
 # artifacts/ is a local build cache. releases/ contains publishable APKs.
 artifacts/
 
-# Temporary session commit/deploy scripts (personal automation — not for public repo)
+# Local helper scripts
 commit-*.bat
 commit-*.ps1
 git-commit-*.ps1
@@ -115,12 +110,17 @@ git-run.ps1
 check-prod.ps1
 deploy-prod.ps1
 
-# Internal planning / agent-session docs (not for the public repo)
+# Local planning notes
 IMPLEMENTATION_PLAN.md
+NEXT_HANDOFF_PLAN.md
+
+# local tool files
+.claude/*
+.cursor/
+*.codex-temp.*
 HANDOFF.md
 CLAUDE.md
 CLAUDE_HANDOFF.md
-NEXT_HANDOFF_PLAN.md
 AGENTS.md
 
 # --- secrets (security baseline; do not commit real credentials) ---
@@ -152,6 +152,15 @@ docker.db.env
 credentials.json
 *credentials*.json
 !*credentials*.example.json
+
+# Keys, sessions and VPN configs
+*.session
+*.session-journal
+*.jks
+*.keystore
+google-services.json
+*.ovpn
+wg*.conf
 
 
 # Native build-tooling lockfiles (Capacitor/Tauri CLIs) — pure dev tooling,

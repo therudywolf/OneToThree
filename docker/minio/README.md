@@ -67,7 +67,7 @@ It is small (about 110 MB on prod at the time of writing), so the copy takes
 seconds.
 
 ```bash
-cd ~/stacks/onetothree.ru        # the prod stack; adapt the names elsewhere
+cd <deploy-dir>                  # the prod stack; adapt the names elsewhere
 C="docker compose -f docker-compose.prod.yml --env-file .env.prod"
 
 # 1. A rollback handle on the image that is running now.

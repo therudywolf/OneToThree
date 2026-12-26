@@ -147,7 +147,7 @@ builds — reached nobody for two months. This is the path that works today:
      On the host, without the wrapper:
      ```bash
      git clone --depth 1 https://github.com/therudywolf/OneToThree.git /tmp/apk-build
-     cp ~/stacks/onetothree.ru/.env.prod /tmp/apk-build/
+     cp <deploy-dir>/.env.prod /tmp/apk-build/
      . ~/keystores/onetothree-release.env
      docker run --rm --memory=3g -v /tmp/apk-build:/workspace        -v ~/.gradle-apk:/root/.gradle -v ~/keystores:/keystore:ro        -e BUILD_TYPE=release -e RELEASE_STORE_FILE=/keystore/onetothree-release.jks        -e RELEASE_STORE_PASSWORD -e RELEASE_KEY_ALIAS -e RELEASE_KEY_PASSWORD        -e NEXT_PUBLIC_API_URL=https://api.onetothree.ru        onetothree-android-builder:latest bash /workspace/scripts/build-apk-inner.sh
      ```
@@ -193,7 +193,7 @@ GitHub Releases are immutable once published, but you can:
 
 * unpublish a release (it goes back to draft) and re-tag,
 * roll the server back with `git revert <bad commit>` + redeploy via
-  `~/stacks/onetothree.ru` `docker compose up -d --build`.
+  `docker compose up -d --build` in `<deploy-dir>`.
 
 The Android APK has no auto-update mechanism yet — users on the broken
 build stay broken until they reinstall. The desktop client also has no

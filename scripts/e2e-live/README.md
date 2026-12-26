@@ -25,11 +25,11 @@ noise, so copy the script over and run it there in the official Playwright
 image:
 
 ```bash
-scp scripts/e2e-live/run.mjs forestserver:~/e2e/run.mjs
+scp scripts/e2e-live/run.mjs <host>:~/e2e/run.mjs
 ```
 
 ```bash
-ssh forestserver 'docker run --rm --network host -v ~/e2e:/w -w /w mcr.microsoft.com/playwright:v1.49.1-noble node run.mjs'
+ssh <host> 'docker run --rm --network host -v ~/e2e:/w -w /w mcr.microsoft.com/playwright:v1.49.1-noble node run.mjs'
 ```
 
 ## Environment
@@ -80,8 +80,8 @@ shell (the HOST gets the ordinary call UI — the stripped screen is the guest's
 and a temp chat that says it is temporary and can be ended by its host.
 
 ```bash
-scp scripts/e2e-live/guest-v3-check.mjs forestserver:~/e2e/
-ssh forestserver 'docker run --rm --network host -v ~/e2e:/root/e2e -w /root/e2e mcr.microsoft.com/playwright:v1.49.1-noble node guest-v3-check.mjs'
+scp scripts/e2e-live/guest-v3-check.mjs <host>:~/e2e/
+ssh <host> 'docker run --rm --network host -v ~/e2e:/root/e2e -w /root/e2e mcr.microsoft.com/playwright:v1.49.1-noble node guest-v3-check.mjs'
 ```
 
 Mind the per-IP budgets when chaining runs: registration is 5 / 15 min and the

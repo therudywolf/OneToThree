@@ -1,8 +1,8 @@
 # Operations runbook
 
 This document covers backups, monitoring, and incident response for a
-self-hosted OneToThree deployment. The reference deployment lives at
-`~/stacks/onetothree.ru/` (see [`infra/README.md`](../infra/README.md))
+self-hosted OneToThree deployment. A typical deployment lives in a single directory, written
+`<deploy-dir>` below (see [`infra/README.md`](../infra/README.md)),
 but the scripts work for any path — set `PROJECT_ROOT` to override.
 
 ## Backups
@@ -30,11 +30,11 @@ wrapper used by the systemd timer. On top of the raw backup it adds:
 * Off-site sync via `rsync` when `BACKUP_REMOTE=user@host:/path` is set.
 * Healthchecks.io style heartbeat to `BACKUP_HEALTHCHECK_URL`.
 
-Configure via `~/stacks/onetothree.ru/.env.backup`:
+Configure via `<deploy-dir>/.env.backup`:
 
 ```ini
 # Required for encryption (already populated by ./startup.sh)
-BACKUP_PASSPHRASE_FILE=$HOME/stacks/onetothree.ru/secrets/backup_encryption_key
+BACKUP_PASSPHRASE_FILE=<deploy-dir>/secrets/backup_encryption_key
 
 # Optional — comment out if you don't want off-site copies
 BACKUP_REMOTE=backup@your-storage.example:/srv/onetothree
@@ -78,9 +78,9 @@ systemctl --user disable --now onetothree-backup.timer
 ### Restore drill — do this every quarter
 
 ```bash
-# pick any archive from ~/stacks/onetothree.ru/backups/
+# pick any archive from <deploy-dir>/backups/
 RESTORE_CONFIRM=YES bash scripts/backup-restore.sh \
-  ~/stacks/onetothree.ru/backups/p13-stash-2026-05-15T03-17-00.tar.gz.enc
+  <deploy-dir>/backups/p13-stash-2026-05-15T03-17-00.tar.gz.enc
 ```
 
 The script:
@@ -103,7 +103,7 @@ success. If two consecutive runs fail the heartbeat misses its deadline
 and Healthchecks emails / Telegrams / Slacks you (configure on their
 side).
 
-Configure via `~/stacks/onetothree.ru/.env.uptime`:
+Configure via `<deploy-dir>/.env.uptime`:
 
 ```ini
 UPTIME_HEALTHCHECK_URL=https://hc-ping.com/<uuid>
@@ -139,7 +139,7 @@ new value.
 |---|---|---|
 | `https://onetothree.ru/` 5xx | `journalctl -u onetothree-uptime.service -n 20` | `docker compose -f docker-compose.prod.yml logs --tail=200 web` |
 | `https://api.onetothree.ru/health` not 200 | `docker compose ... logs --tail=200 api` | restart api: `docker compose ... up -d --force-recreate api` |
-| `api.onetothree.ru` answers **404 `{"detail":"Not Found"}`** (a different framework's body) right after the api was recreated, while `docker exec forestmessenger-api-1 …/api/version` is fine | `docker exec infra-caddy getent hosts api` — more than one address, and the api's is not first | Caddy must proxy to the **container name**: `reverse_proxy forestmessenger-api-1:8080` in `~/stacks/caddy/sites/onetothree.ru.caddy` (then `caddy validate` + `caddy reload`), never to the generic alias `api`. The shared `edge` network also carries other stacks' `api` containers (`wolf4x-cloud-api` has the alias `api` too); which address Docker's DNS lists first follows container age, so recreating the api silently moved Caddy's traffic to the wrong service |
+| `api.onetothree.ru` answers **404 `{"detail":"Not Found"}`** (a different framework's body) right after the api was recreated, while `docker exec forestmessenger-api-1 …/api/version` is fine | `docker exec infra-caddy getent hosts api` — more than one address, and the api's is not first | Caddy must proxy to the **container name**: `reverse_proxy forestmessenger-api-1:8080` in the Caddy site file for `onetothree.ru` (then `caddy validate` + `caddy reload`), never to the generic alias `api`. The shared `edge` network also carries other stacks' containers, and another stack can carry the alias `api` too; which address Docker's DNS lists first follows container age, so recreating the api silently moved Caddy's traffic to the wrong service |
 | `onetothree.ru/api/*` answers **404** for roughly every other fresh connection (the web container's session probe and same-origin `/api/*` calls), while `api.onetothree.ru` is fine | `docker exec forestmessenger-web-1 node -e "require('dns').promises.lookup('api',{all:true}).then(console.log)"` — two addresses — and `docker exec forestmessenger-web-1 printenv API_INTERNAL_URL` | The web image has the shared alias `api` baked in. Set `API_INTERNAL_URL=http://forestmessenger-api-1:8080` (the compose default now) and **rebuild web**: the `/api/*` rewrite is serialized at build time, an env change alone does nothing. Build on a workstation and ship it (`docker save … \| ssh <host> docker load`, then `up -d --no-build --no-deps web`) |
 | Caddy can't get TLS cert | `docker logs infra-caddy --tail=50` | DNS or rate-limit issue — wait, then `docker compose ... reload` |
 | Disk full | `df -h /` and `docker system df` | drop old media (lower retention) or prune docker images |
@@ -148,7 +148,7 @@ new value.
 ## Rolling back a bad deploy
 
 ```bash
-cd ~/stacks/onetothree.ru
+cd <deploy-dir>
 git log --oneline -5                    # find the last good SHA
 git reset --hard <good-sha>
 docker compose -f docker-compose.prod.yml up -d --build api web
@@ -185,7 +185,7 @@ places it could be aimed at.
 - **Rotating the secret** (do it when it may have leaked, not on a schedule):
 
   ```bash
-  cd ~/stacks/onetothree.ru
+  cd <deploy-dir>
   openssl rand -hex 32 | tr -d '\n' > secrets/turn_auth_secret.new
   chmod 644 secrets/turn_auth_secret.new && mv secrets/turn_auth_secret.new secrets/turn_auth_secret
   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --force-recreate api coturn
@@ -241,7 +241,7 @@ A dependency-free TURN client. Run it on the TURN host, so its delivery test can
 listen on the host's own addresses:
 
 ```bash
-cd ~/stacks/onetothree.ru
+cd <deploy-dir>
 docker run --rm --network host \
   -v "$PWD/scripts/turn-probe.mjs:/probe.mjs:ro" \
   -v "$PWD/secrets/turn_auth_secret:/secret:ro" \
@@ -306,25 +306,22 @@ sits flat; a background job failing on a timer climbs steadily, which is exactly
 the shape that once went unnoticed for five days because the only trace was a
 log line nobody read. The same counter is visible in `/admin` → CONFIG.
 
-### Wired up on the reference deployment
+### Example Prometheus setup
 
-Prometheus, Alertmanager and Grafana already run on this host as their own stack
-(`~/stacks/monitoring`, repo `therudywolf/monitoring`). OneToThree is scraped
-from there — no new stack was needed:
+A Prometheus, Alertmanager and Grafana stack running next to OneToThree can scrape
+it without any new components:
 
-- **Job.** `job_name: onetothree`, target `forestmessenger-api-1:8080`, over the
-  shared `edge` Docker network. The api container publishes no port, so the
-  bearer token never crosses the public edge; nothing about metrics is reachable
-  from the internet.
-- **Token.** `METRICS_TOKEN` in `.env.prod`, and the same value in
-  `~/stacks/monitoring/secrets/onetothree_metrics_token`, mounted read-only into
-  the Prometheus container. That file is **0644 inside a 0700 directory** on
-  purpose: Prometheus runs as uid 65534 and silently fails to read a 0600 file —
-  the same trap that once left LiveKit without its keys.
-- **Dashboard.** `grafana/dashboards/onetothree.json`, provisioned from file, at
-  `/monitoring/d/onetothree`. Scrape state, live build, uptime, sockets, memory,
-  and the warn/error curve.
-- **Alerts.** Group `onetothree` in `prometheus/rules/alerts.yml`:
+- **Job.** `job_name: onetothree`, target `forestmessenger-api-1:8080`, over a
+  shared Docker network. The api container publishes no port, so the bearer
+  token never crosses the public edge; nothing about metrics is reachable from
+  the internet.
+- **Token.** `METRICS_TOKEN` in `.env.prod`, and the same value in a token file
+  mounted read-only into the Prometheus container. Make that file readable by the
+  Prometheus user (for example 0644 inside a 0700 directory): Prometheus runs as
+  uid 65534 and silently fails to read a 0600 file.
+- **Dashboard.** A Grafana dashboard with scrape state, live build, uptime,
+  sockets, memory, and the warn/error curve.
+- **Alerts.** A rule group `onetothree`:
 
   | Alert | Fires when | Why that threshold |
   |---|---|---|

@@ -322,4 +322,4 @@ After installation, the app:
 - **Invite users** — share the registration link or have them search for your username
 - **Set up backups** — run `./startup.sh backup` regularly or set up a cron job
 - **Keep updated** — run `./startup.sh update` periodically to get new features and security fixes
-- **Read the security model** — see [SECURITY.md](../../SECURITY.md) for full details on the encryption architecture
+- **Read the security model** — see [security-model.md](../security-model.md) for full details on the encryption architecture
